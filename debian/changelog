@@ -1,3 +1,9 @@
+mintsystem (8.6.8) adrien; urgency=medium
+
+  * oem: Remove /home/oem no matter what
+
+ -- Clement Lefebvre <root@linuxmint.com>  Wed, 18 Nov 2026 15:42:20 +0000
+
 mintsystem (8.6.7) adrien; urgency=medium
 
   * Remove dependency on zenity
