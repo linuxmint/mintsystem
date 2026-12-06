@@ -1,3 +1,9 @@
+mintsystem (8.6.9) adrien; urgency=medium
+
+  * broadcom: Add 43b1 ID to the list
+
+ -- Clement Lefebvre <root@linuxmint.com>  Sun, 06 Dec 2026 11:51:40 +0000
+
 mintsystem (8.6.8) adrien; urgency=medium
 
   * oem: Remove /home/oem no matter what
