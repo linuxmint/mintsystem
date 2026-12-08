@@ -1,0 +1,49 @@
+#!/usr/bin/python3
+# Filters what apt is about to install.
+
+import json
+import os
+import socket
+import subprocess
+import sys
+
+# Refuse these packages unless GNOME Shell is already installed.
+PACKAGES = [
+    "gnome-shell-extension-appindicator",
+    "gnome-shell-extension-prefs",
+    "gnome-shell-ubuntu-extensions",
+]
+
+MESSAGE = """
+You should not install these packages outside of GNOME.
+
+Installing them would replace the display manager with GDM3 and replace your desktop environment with GNOME.
+"""
+
+# apt and apt-get talk to us over a socket, before downloading anything.
+fd = int(os.environ["APT_HOOK_SOCKET"])
+connection = socket.socket(fileno=fd)
+stream = connection.makefile("rw")
+
+for line in stream:
+    if not line.strip():
+        continue
+
+    message = json.loads(line)
+    method = message["method"]
+
+    if method == "org.debian.apt.hooks.hello":
+        reply = {"jsonrpc": "2.0", "id": message["id"], "result": {"version": "0.2"}}
+        stream.write(json.dumps(reply) + "\n\n")
+        stream.flush()
+    elif method == "org.debian.apt.hooks.install.pre-prompt":
+        for package in message["params"]["packages"]:
+            if package.get("mode") == "install" and package["name"] in PACKAGES:
+                command = ["dpkg-query", "-W", "-f=${db:Status-Status}", "gnome-shell"]
+                result = subprocess.run(command, capture_output=True, text=True)
+                if result.stdout != "installed":
+                    print(MESSAGE, file=sys.stderr)
+                    sys.exit(1)
+                break
+    elif method == "org.debian.apt.hooks.bye":
+        break

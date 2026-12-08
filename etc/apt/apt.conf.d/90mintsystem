@@ -1,3 +1,8 @@
 APT::Archives::MaxAge "7";
 APT::Archives::MinAge "2";
 APT::Archives::MaxSize "500";
+
+// Before installing anything, apt and apt-get run aptfilter and give it the list
+// of packages they are about to install. If aptfilter fails, nothing is installed
+// or downloaded.
+AptCli::Hooks::Install:: "/usr/lib/linuxmint/mintsystem/aptfilter";
