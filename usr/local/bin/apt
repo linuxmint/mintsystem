@@ -38,6 +38,8 @@ Commands:
   full-upgrade     - Same as 'dist-upgrade'
   held             - List all held packages
   help             - Show help for a command
+  history-list     - Show list of history
+  history-info     - Show info on specific transactions
   hold             - Hold a package
   install          - Install and/or upgrade packages
   list             - List packages handled by the system (e.g., installed)
@@ -106,7 +108,7 @@ if argcommand == "help":
 if argcommand in aliases.keys():
     argcommand = aliases[argcommand]
 
-if argcommand in ("autoremove", "list", "show", "install", "remove", "purge", "update", "upgrade", "full-upgrade", "edit-sources", "showsrc", "autopurge"):
+if argcommand in ("autoremove", "list", "show", "install", "remove", "purge", "update", "upgrade", "full-upgrade", "edit-sources", "showsrc", "autopurge", "history-list", "history-info"):
     # apt
     command = ["/usr/bin/apt", argcommand] + argoptions
 elif argcommand in ("clean", "dselect-upgrade", "build-dep", "check", "autoclean", "source", "moo"):
