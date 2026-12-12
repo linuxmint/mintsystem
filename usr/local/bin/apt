@@ -40,6 +40,8 @@ Commands:
   help             - Show help for a command
   history-list     - Show list of history
   history-info     - Show info on specific transactions
+  history-redo     - Redo transactions
+  history-undo     - Undo transactions
   hold             - Hold a package
   install          - Install and/or upgrade packages
   list             - List packages handled by the system (e.g., installed)
@@ -108,7 +110,7 @@ if argcommand == "help":
 if argcommand in aliases.keys():
     argcommand = aliases[argcommand]
 
-if argcommand in ("autoremove", "list", "show", "install", "remove", "purge", "update", "upgrade", "full-upgrade", "edit-sources", "showsrc", "autopurge", "history-list", "history-info"):
+if argcommand in ("autoremove", "list", "show", "install", "remove", "purge", "update", "upgrade", "full-upgrade", "edit-sources", "showsrc", "autopurge", "history-list", "history-info", "history-redo", "history-undo"):
     # apt
     command = ["/usr/bin/apt", argcommand] + argoptions
 elif argcommand in ("clean", "dselect-upgrade", "build-dep", "check", "autoclean", "source", "moo"):
@@ -164,7 +166,7 @@ else:
 
 # Sudo prefix, unless simulating an applicable command
 if os.getuid() != 0:
-    if argcommand in ("autoremove", "install", "remove", "purge", "update", "upgrade", "full-upgrade", "edit-sources", "clean", "dselect-upgrade", "build-dep", "check", "autoclean", "reinstall", "deb", "hold", "unhold", "add-repository", "markauto", "markmanual", "autopurge"):
+    if argcommand in ("autoremove", "install", "remove", "purge", "update", "upgrade", "full-upgrade", "edit-sources", "clean", "dselect-upgrade", "build-dep", "check", "autoclean", "reinstall", "deb", "hold", "unhold", "add-repository", "markauto", "markmanual", "autopurge", "history-redo", "history-undo"):
         # The above commands for which simulating is applicable
         simoptfound = False
         if argcommand in ("autoremove", "install", "remove", "purge", "upgrade", "full-upgrade", "clean", "dselect-upgrade", "build-dep", "check", "autoclean", "reinstall"):
