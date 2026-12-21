@@ -7,4 +7,7 @@ if ! test -t 1 || test $# -eq 0; then
     return
 fi
 
-sed "s/\($1\)/\x1b[31m\\1\x1b[39m/g"
+# Escape the slashes, which sed would read as the end of the expression
+pattern=$(printf '%s\n' "$1" | sed 's|/|\\/|g')
+
+sed "s/\($pattern\)/\x1b[31m\\1\x1b[39m/g"
