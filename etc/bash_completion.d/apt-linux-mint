@@ -14,7 +14,7 @@ _apt()
     COMPREPLY=( $(compgen -W '
         add-repository autoclean autopurge autoremove build build-dep changelog check clean
         contains content deb depends dist-upgrade download
-        dselect-upgrade edit-sources full-upgrade held help hold install list policy purge recommends rdepends
+        dselect-upgrade edit-sources full-upgrade held help hold install list modernize-sources policy purge recommends rdepends
         reinstall remove search show showhold source sources unhold update
         upgrade version --help
         ' -- "$cur" ) )
